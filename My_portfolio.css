@@ -112,6 +112,35 @@ section {
 }
 .cta:hover { background: var(--coral) !important; color: var(--ink) !important; }
 
+
+/* Hamburger button — hidden on desktop by default */
+.menu-toggle {
+  display: none;
+  flex-direction: column;
+  justify-content: center;
+  gap: 5px;
+  width: 32px;
+  height: 32px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 0;
+}
+ 
+.menu-toggle span {
+  display: block;
+  height: 2px;
+  width: 100%;
+  background: var(--ink);
+  border-radius: 2px;
+  transition: transform 0.2s ease, opacity 0.2s ease;
+}
+
+/* Turn the three lines into an X when open */
+.menu-toggle.is-active span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+.menu-toggle.is-active span:nth-child(2) { opacity: 0; }
+.menu-toggle.is-active span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
 /* ============================
    HERO
 ============================ */
@@ -410,7 +439,7 @@ footer {
 ============================ */
 
 @media (max-width: 280px) {
-  .navbar nav ul { gap: 18px; font-size: 0.8rem; }
+  .container nav ul { gap: 18px; font-size: 0.8rem; }
   .about-grid,
   .skills-grid,
   .projects-grid { grid-template-columns: 1fr; }
@@ -426,4 +455,47 @@ footer {
 a:focus-visible, button:focus-visible {
   outline: 2px solid var(--coral);
   outline-offset: 3px;
+}
+
+
+/* ============================
+   RESPONSIVE
+============================ */
+@media (max-width: 780px) {
+  .menu-toggle { display: flex; }
+ 
+  /* Hide the nav by default on mobile; JS toggles .nav-open to reveal it */
+  .container nav {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    background: var(--paper);
+    border-bottom: 1px solid rgba(26, 16, 51, 0.08);
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.25s ease;
+  }
+ 
+  .container nav.nav-open {
+    max-height: 320px; /* enough room for all 5 links stacked */
+  }
+
+  .container nav ul {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0;
+    padding: 12px 32px 20px;
+  }
+ 
+  .container nav ul li {
+    width: 100%;
+    padding: 10px 0;
+    border-bottom: 1px solid rgba(26, 16, 51, 0.06);
+  }
+ 
+  .cta {
+    display: inline-block;
+    margin-top: 8px;
+  }
 }

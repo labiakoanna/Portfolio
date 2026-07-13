@@ -10,6 +10,12 @@
     <!--NAVBAR-->
     <header class="container">
         <a href="#classic" class="logo">Peterfield<span>.</span></a>
+
+        <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="primaryNav">
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
         <nav>
             <ul>
                 <li><a href="#tech-hub">Tech-hub</a></li>
@@ -154,7 +160,7 @@
     <div class="links">
         <a href="mailto:annfavourlabiako@gmail.com" class="btn btn-primary">Email Me</a>
         <a href="https://github.com/labiakoanna" target="_blank" class="btn btn-ghost" rel="noopener">GitHub</a>
-        <a href="https:www.linkedin.com/in/labiako-anna-2020c/" target="_blank" class="btn btn-ghost" rel="noopener">LinkedIn</a>
+        <a href="https:www.linkedin.com/in/labiako-anna-2020c" target="_blank" class="btn btn-ghost" rel="noopener">LinkedIn</a>
     </div>
 </section>
 
@@ -163,5 +169,25 @@
 <footer>
     <p>Build with HTML &amp; CSS in Adjumani, Uganda.</p>
 </footer>
+
+<script>
+    const menuToggle = document.getElementById('menuToggle');
+    const primaryNav = document.getElementById('primaryNav');
+ 
+    menuToggle.addEventListener('click', () => {
+      const isOpen = primaryNav.classList.toggle('nav-open');
+      menuToggle.classList.toggle('is-active', isOpen);
+      menuToggle.setAttribute('aria-expanded', isOpen);
+    });
+ 
+    // Close the menu when a link is tapped (nice on mobile)
+    primaryNav.querySelectorAll('a').forEach(link => {
+      link.addEventListener('click', () => {
+        primaryNav.classList.remove('nav-open');
+        menuToggle.classList.remove('is-active');
+        menuToggle.setAttribute('aria-expanded', 'false');
+      });
+    });
+  </script>
 </body>
 </html>
